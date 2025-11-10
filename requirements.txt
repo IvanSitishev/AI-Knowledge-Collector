@@ -1,0 +1,7 @@
+telethon==1.30.0
+openai>=1.51.0
+chromadb>=0.5.3
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+loguru>=0.7.2
+mistralai>=1.0.0

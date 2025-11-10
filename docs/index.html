@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Knowledge Collector</title>
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/themes/vue.css" />
+  <style>
+    .cover-logo { max-width: 88px; }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='80'>📚</text></svg>">
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.$docsify = {
+      name: 'AI Knowledge Collector',
+      loadSidebar: false,
+      repo: '',
+      plugins: [
+        function (hook, vm) {
+          function loadIndex(url, targetKey) {
+            return fetch(url)
+              .then(function(r){ return r.json(); })
+              .then(function(j){ window[targetKey] = j; })
+              .catch(function(){ window[targetKey] = {}; });
+          }
+          if (!window.__topicIndex) loadIndex('topics/topic_index.json', '__topicIndex');
+          if (!window.__noteIndex) loadIndex('notes/note_index.json', '__noteIndex');
+
+          hook.beforeEach(function (content) {
+            return content.replace(/\[\[([^\]]+)\]\]/g, function (_, id) {
+              var notePath = (window.__noteIndex || {})[id];
+              if (notePath) {
+                return '[' + id + ']' + '(/' + encodeURI(notePath) + ')';
+              }
+              var proj = (window.__topicIndex || {})[id];
+              if (proj) {
+                return '[' + id + ']' + '(/topics/' + proj + '/' + id + '.md)';
+              }
+              return '[[' + id + ']]';
+            });
+          });
+        }
+      ]
+    };
+  </script>
+  <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+[
+  {
+    "chat_id": "2643859858",
+    "message_id": "3401",
+    "author": "SitishevIN",
+    "text": "потом сделаю RAG-поиск по базе знаний",
+    "timestamp": "2025-11-08T08:17:09+00:00",
+    "reply_to": ""
+  },
+  {
+    "chat_id": "2643859858",
+    "message_id": "3400",
+    "author": "SitishevIN",
+    "text": "хочу формировать базу знаний на базе переписок в чате",
+    "timestamp": "2025-11-08T08:16:55+00:00",
+    "reply_to": ""
+  },
+  {
+    "chat_id": "2643859858",
+    "message_id": "3399",
+    "author": "SitishevIN",
+    "text": "Будет собираться инфу по нашей переписке, потом делать саммери по темам.",
+    "timestamp": "2025-11-08T08:16:30+00:00",
+    "reply_to": "3397"
+  },
+  {
+    "chat_id": "2643859858",
+    "message_id": "3398",
+    "author": "zaitsev_nikolay",
+    "text": "@Anna_whitesea ты кто ?",
+    "timestamp": "2025-11-08T08:15:33+00:00",
+    "reply_to": ""
+  },
+  {
+    "chat_id": "2643859858",
+    "message_id": "3397",
+    "author": "zaitsev_nikolay",
+    "text": "Что они делают , брат ?",
+    "timestamp": "2025-11-08T08:15:26+00:00",
+    "reply_to": "3396"
+  },
+  {
+    "chat_id": "2643859858",
+    "message_id": "3396",
+    "author": "SitishevIN",
+    "text": "Братишки, сорян. Я использую нашу группу для теста очередного бота)",
+    "timestamp": "2025-11-08T07:53:23+00:00",
+    "reply_to": ""
+  }
+]

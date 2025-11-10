@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  collector:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - ./data:/app/data
+    environment:
+      - TELEGRAM_API_ID=${TELEGRAM_API_ID}
+      - TELEGRAM_API_HASH=${TELEGRAM_API_HASH}
+      - TELEGRAM_SESSION=${TELEGRAM_SESSION:-session}
+      - TELEGRAM_CHATS=${TELEGRAM_CHATS}
+      - COLLECT_PERIOD_HOURS=${COLLECT_PERIOD_HOURS:-24}
+      - TELEGRAM_SESSION_STRING=${TELEGRAM_SESSION_STRING:-}
+      - TELEGRAM_PHONE=${TELEGRAM_PHONE:-}
+    stdin_open: true
+    tty: true
+    command: ["sh", "-c", "pip install -r requirements.txt && python -u scripts/collector.py"]
+
+  processor:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - ./data:/app/data
+      - ./docs:/app/docs
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    command: ["python", "-u", "scripts/processor.py"]
+
+  docsify:
+    image: node:20-alpine
+    working_dir: /docs
+    volumes:
+      - ./docs:/docs
+    ports:
+      - "3000:3000"
+    command: ["sh", "-c", "npx docsify-cli serve -p 3000 ."]

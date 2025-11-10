@@ -1,0 +1,1 @@
+"""Processor package: reusable modules for chat processing pipeline."""
